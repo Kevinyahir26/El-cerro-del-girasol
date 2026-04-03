@@ -1,0 +1,1240 @@
+* {
+    transition: none;
+}
+
+/* =========================
+   🌍 ESTILOS GENERALES
+========================= */
+body {
+    font-family: Arial; /* Tipo de letra de toda la web */
+    margin: 0; /* Quita márgenes por defecto */
+    color: #333; /* Color general del texto */
+    background: linear-gradient(to bottom, #f0ede5, #e8e4dc); /* Fondo degradado */
+}
+
+
+/* =========================
+   🖼️ IMÁGENES (CONTROL GLOBAL)
+========================= */
+img {
+    max-width: 100%; /* Evita que se salgan del contenedor */
+    height: auto; /* Mantiene proporción */
+    display: block; /* Elimina espacios raros */
+}
+
+/* =========================
+   🔝 HEADER / MENÚ PRINCIPAL
+========================= */
+.header {
+    display: flex;
+    justify-content: space-between; /* Separación logo y menú */
+    align-items: center;
+
+    padding: 15px 40px; /* Espaciado interno */
+
+    background: linear-gradient(to right, #d35400, #dc7633, #e67e22, #f5b041); /* 🎨 COLOR DEL HEADER */
+
+    backdrop-filter: blur(6px); /* Efecto vidrio */
+    background-size: cover;
+
+    color: white; /* Color del texto */
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25); /* Sombra */
+
+    position: sticky; /* Se queda fijo arriba */
+    top: 0;
+    z-index: 1000; /* Siempre encima */
+}
+
+/* CONTENEDOR DEL MENÚ */
+.header nav {
+    display: flex; /* Menú en horizontal */
+}
+
+/* LINKS DEL MENÚ */
+.header a {
+    color: white; /* 🎨 COLOR LETRAS MENÚ */
+    margin-left: 15px; /* Separación entre links */
+    text-decoration: none; /* Quita subrayado */
+    transition: 0.3s; /* Animación suave */
+}
+
+/* EFECTO HOVER MENÚ */
+.header a:hover {
+    color: #ffd54f; /* 🎨 COLOR AL PASAR MOUSE */
+}
+
+/* BOTÓN ☰ (MENÚ CELULAR) */
+.menu-toggle {
+    display: none; /* Oculto en escritorio */
+    font-size: 28px; /* Tamaño icono */
+    cursor: pointer; /* Mano al pasar */
+}
+
+/* =========================
+   🖼️ BANNER PRINCIPAL
+========================= */
+.banner {
+    position: relative; /* Para posicionar texto encima */
+}
+
+
+.banner img {
+    width: 100%;
+    height: 400px; /* 📏 ALTURA DEL BANNER */
+    object-fit: cover; /* Ajuste sin deformar */
+}
+
+
+.banner::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    
+    /* 🔥 degradado pro (mucho mejor que negro simple) */
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.3),
+        rgba(0,0,0,0.1),
+        rgba(0,0,0,0.3)
+    );
+
+    z-index: 1;
+}
+
+
+/* TEXTO SOBRE EL BANNER */
+.banner-text {
+    font-size: 2vw;
+    position: absolute;
+    z-index: 2;
+    
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    text-align: center;
+    max-width: 700px;
+    width: 90%;
+}
+
+/* TÍTULO DEL BANNER */
+.banner-text h1 {
+    color: white;
+    font-size: clamp(24px, 5vw, 48px);
+    font-weight: bold;
+
+    text-shadow:
+        0 2px 5px rgba(0,0,0,1),
+        0 5px 15px rgba(0,0,0,0.95),
+        0 10px 30px rgba(0,0,0,0.9),
+        0 0 40px rgba(0,0,0,0.8),
+        0 0 60px rgba(0,0,0,0.8);
+    -webkit-text-stroke: 1px rgba(0,0,0,0.09);
+}
+
+@media (min-width: 1025px) {
+    .banner-text h1 {
+        font-size: clamp(32px, 3.2vw, 60px);
+        text-shadow:
+            0 0 3px rgba(0,0,0,1),
+            0 0 8px rgba(0,0,0,1),
+            0 4px 15px rgba(0,0,0,1),
+            0 10px 30px rgba(0,0,0,1),
+            0 20px 60px rgba(0,0,0,0.95),
+            0 0 100px rgba(0,0,0,0.95);
+            -webkit-text-stroke: 1px rgba(0,0,0,0.9);
+    }
+}
+
+/* 📲 TABLET (menos sombra que PC) */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .banner-text h1 {
+        text-shadow:
+            0 0 3px rgba(0,0,0,0.9),
+            0 3px 10px rgba(0,0,0,0.85),
+            0 8px 25px rgba(0,0,0,0.8),
+            0 0 40px rgba(0,0,0,0.75);
+    }
+}
+
+
+
+@media (max-width: 600px) {
+    .historia .texto {
+        padding: 25px;
+        border-radius: 20px;
+    }
+}
+
+
+/* BOTÓN DEL BANNER */
+.banner-text button {
+     animation: pulseBtn 2s infinite;
+    position: relative;
+    padding: 12px 25px;
+    margin-top: 15px;
+    background: linear-gradient(45deg, #e67e22, #f39c12);
+    border: none;
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    border-radius: 30px;
+    cursor: pointer;
+
+    overflow: hidden;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+
+    transition: all 0.3s ease;
+}
+
+@keyframes pulseBtn {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* ✨ EFECTO BRILLO */
+.banner-text button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+
+    transition: 0.5s;
+}
+
+/* 🔥 HOVER */
+.banner-text button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* ✨ ANIMACIÓN DEL BRILLO */
+.banner-text button:hover::before {
+    left: 100%;
+}
+
+
+
+/* =========================
+   📖 SECCIÓN HISTORIA
+========================= */
+.historia {
+    display: flex;
+    justify-content: center;
+    padding: 60px 20px;
+}
+
+.historia button {
+    margin-top: 15px;
+    padding: 10px 20px;
+
+    background: linear-gradient(45deg, #e67e22, #f39c12);
+    border: none;
+    color: white;
+
+    border-radius: 25px;
+    cursor: pointer;
+
+    font-weight: bold;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.historia button:hover {
+    transform: scale(1.05);
+}
+/* 🔥 tarjeta elegante */
+.historia .texto {
+    max-width: 800px;
+    background: white;
+
+    padding: 30px;
+    border-radius: 20px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+
+    text-align: center;
+
+    transition: 0.3s;
+}
+
+/* hover pro */
+.historia .texto:hover {
+    transform: translateY(-5px);
+}
+
+/* título */
+.historia h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: #d35400;
+}
+
+/* texto */
+.historia p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #555;
+}
+
+/* TEXTO E IMAGEN (DIVISIÓN RESPONSIVA) */
+@media (max-width: 600px) {
+
+    .historia {
+        padding: 30px 15px; /* menos espacio arriba/abajo */
+    }
+
+    .historia .texto {
+        max-width: 100%; /* que no se desborde */
+        padding: 20px 15px; /* menos relleno */
+        margin: 0 auto; /* centrado limpio */
+    }
+
+}
+
+/* =========================
+   🖼️ GALERÍA
+========================= */
+.galeria {
+    text-align: center;
+    padding: 50px;
+}
+
+/* GRID DE IMÁGENES */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Columnas automáticas */
+    gap: 15px;
+}
+
+/* TARJETA */
+.card {
+    width: 100%;
+    cursor: pointer; /* Hace clickeable */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* IMÁGENES GALERÍA */
+.card img {
+    width: 100%;
+    height: 280px; /* 📏 ALTURA IMAGEN */
+    object-fit: cover;
+    border-radius: 10px;
+    transition: 0.3s; /* Animación */
+}
+
+/* EFECTO ZOOM HOVER */
+.card:hover img {
+    transform: scale(1.05);
+}
+
+/* BOTÓN VER MÁS */
+.ver {
+    margin-top: 20px;
+    padding: 10px 20px;
+}
+
+
+/* =========================
+   🌑 OVERLAY (FONDO OSCURO)
+========================= */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.3); /* 🎨 OSCURIDAD DEL FONDO */
+
+    backdrop-filter: blur(3px); /* Efecto vidrio */
+
+    opacity: 0; /* Oculto */
+    visibility: hidden;
+
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+
+    z-index: 900;
+}
+
+/* CUANDO ESTÁ ACTIVO */
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* =========================
+   🔍 MODAL (IMÁGENES GRANDES)
+========================= */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.95); /* 🎨 FONDO NEGRO */
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 10px;
+    box-sizing: border-box;
+
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* IMAGEN DEL MODAL */
+.modal-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+
+    transition: transform 0.3s ease; /* Zoom suave */
+    touch-action: none;
+}
+
+
+/* BOTÓN CERRAR */
+.cerrar {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* =========================
+   📱 RESPONSIVE TABLET
+========================= */
+@media (max-width: 992px) {
+    .banner img {
+        height: 300px;
+    }
+
+    .historia {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .galeria,
+    .contacto {
+        padding: 30px;
+    }
+}
+
+/* =========================
+   📱 RESPONSIVE CELULAR
+========================= */
+@media (max-width: 600px) {
+
+    .header {
+        padding: 10px 20px;
+    }
+
+    .menu-toggle {
+        display: block; /* Se muestra ☰ */
+        z-index: 1100;
+    }
+
+    /* MENÚ DESPLEGABLE */
+    .header nav {
+        position: fixed;
+        top: 70px;
+        right: 10px;
+
+        width: 60%;
+        max-width: 250px;
+
+        background: rgba(140, 90, 40, 0.85); /* 🎨 COLOR MENÚ */
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.2);
+
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        padding: 15px;
+        border-radius: 10px;
+
+        transform: translateX(120%); /* Oculto */
+        transition: 0.3s;
+
+        box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    /* MENÚ ACTIVO */
+    .header nav.active {
+        transform: translateX(0);
+    }
+
+    /* LINKS DEL MENÚ */
+    .header nav a {
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 5px;
+    }
+
+    /* HOVER EN CELULAR */
+    .header nav a:hover {
+        background: rgba(211, 84, 0, 0.85);
+    }
+
+    .banner img {
+        height: 220px;
+    }
+
+    .card img {
+        height: 140px;
+    }
+
+    .card-contacto img {
+        height: 140px;
+    }
+
+    .historia,
+    .galeria,
+    .contacto {
+        padding: 20px;
+    }
+}
+
+/* =========================
+   🌿 EFECTOS (HOJAS Y PÉTALOS)
+========================= */
+
+/* CONTENEDOR */
+.hojas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* HOJAS */
+.hoja {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+
+    background: linear-gradient(135deg, #66bb6a, #2e7d32); /* 🎨 COLOR HOJA */
+    border-radius: 0 70% 0 70%;
+
+    opacity: 0.7;
+
+    animation: caerHoja linear infinite;
+}
+
+/* PÉTALOS */
+.petalo {
+    position: absolute;
+    width: 10px;
+    height: 25px;
+
+    background: linear-gradient(to bottom, #ffeb3b, #fbc02d); /* 🎨 COLOR PÉTALO */
+    
+    border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+    
+    opacity: 0.9;
+
+    animation: caer linear infinite;
+    transform: rotate(45deg);
+}
+
+.hoja, .petalo {
+    transform-origin: center;
+}
+
+/* ANIMACIONES */
+@keyframes caer {
+    0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(110vh) translateX(100px) rotate(720deg); opacity: 0; }
+}
+
+@keyframes caerHoja {
+    0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.7; }
+    50% { transform: translateY(50vh) translateX(-40px) rotate(180deg); }
+    100% { transform: translateY(110vh) translateX(40px) rotate(360deg); opacity: 0; }
+}
+
+/* MENOS EFECTOS EN CELULAR */
+@media (max-width: 600px) {
+    .hoja, .petalo {
+        opacity: 0.5;
+    }
+}
+
+
+/* =========================
+   📅 SECCIÓN TEMPORADA
+========================= */
+.temporada {
+    text-align: center;
+    padding: 50px;
+}
+
+/* CONTENEDOR DE TARJETAS */
+.cards-info {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap; /* IMPORTANTE para celular */
+    margin-top: 30px;
+}
+
+/* TARJETAS */
+.card-info {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+
+    min-width: 220px;
+    max-width: 250px;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+
+    transition: 0.3s;
+}
+
+/* EFECTO HOVER */
+.card-info:hover {
+    transform: translateY(-8px);
+}
+
+/* TÍTULO DE TARJETAS */
+.card-info h3 {
+    margin-bottom: 10px;
+}
+
+/* TEXTO */
+.card-info p {
+    margin: 5px 0;
+}
+
+
+/* =========================
+   ✨ ANIMACIÓN BASE
+========================= */
+.animar {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 0.6s ease;
+}
+
+.animar.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card-info {
+    transform: translateY(60px) scale(0.9);
+}
+
+.card-info:hover {
+    transform: translateY(-8px) scale(1.03);
+}
+
+/* 🔥 SOLO PARA LAPTOP (animación escalonada) */
+@media (min-width: 768px) {
+
+    .cards-info .card-info:nth-child(1) {
+        transition-delay: 0.2s;
+    }
+
+    .cards-info .card-info:nth-child(2) {
+        transition-delay: 0.5s;
+    }
+
+    .cards-info .card-info:nth-child(3) {
+        transition-delay: 0.8s;
+    }
+
+}
+
+/* RESPONSIVE EXTRA */
+@media (max-width: 600px) {
+    .card-info {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+
+    background: #25D366;
+    padding: 15px;
+    border-radius: 50%;
+    color: white;
+    font-size: 20px;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.whatsapp:hover {
+    transform: scale(1.2) rotate(10deg);
+}
+
+.whatsapp::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: rgba(37, 211, 102, 0.5);
+    top: 0;
+    left: 0;
+
+    animation: onda 2s infinite;
+}
+
+@keyframes aparecer {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes onda {
+    0% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+
+/* =========================
+   📖 MODAL INFORMACIÓN
+========================= */
+.modal-info {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.4); /* menos oscuro */
+    backdrop-filter: blur(8px); /* 🔥 blur real */
+    -webkit-backdrop-filter: blur(8px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: all 0.3s ease;
+    z-index: 3000;
+}
+
+.modal-info.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* CAJITA */
+.modal-info .contenido {
+    padding: 25px;
+    border-radius: 20px;
+
+    max-width: 500px;
+    width: 90%;
+
+    max-height: 80vh;
+    overflow-y: auto;
+
+    /* 🔥 GLASS EFFECT */
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+
+    color: white;
+
+    /* 🎬 animación base */
+    transform: translateY(80px) scale(0.9);
+    opacity: 0;
+    transition: all 0.4s ease;
+}   
+
+.modal-info p {
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+/* BOTÓN CERRAR */
+.cerrar-info {
+    float: right;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* TEXTO */
+.modal-info h2 {
+    margin-top: 0;
+}
+
+/* ANIMACIÓN */
+@keyframes aparecer {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.card-info button,
+.historia button {
+    margin-top: 15px;
+    padding: 10px 20px;
+
+    background: linear-gradient(45deg, #e67e22, #f39c12);
+    border: none;
+    color: white;
+
+    border-radius: 25px;
+    cursor: pointer;
+
+    font-weight: bold;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.card-info button:hover,
+.historia button:hover {
+    transform: scale(1.05);
+}
+
+@media (max-width: 600px) {
+    .modal-info .contenido {
+        padding: 15px;
+        font-size: 14px;
+    }
+}
+
+
+/* =========================
+   🚀 ANIMACIÓN TIPO IPHONE (MEJORADA)
+========================= */
+
+.modal-info .contenido {
+    transform: translateY(100px) scale(0.9);
+    opacity: 0;
+    transition: all 0.4s ease;
+    overflow: hidden; /* evita que el glow se desborde feo */
+     position: relative;
+    z-index: 1;
+}
+
+/* capa de brillo */
+.modal-info .contenido::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+
+    border-radius: 22px;
+
+    background: linear-gradient(
+        45deg,
+        #f5b041,
+        #f39c12,
+        #ffd54f,
+        #f5b041
+    );
+
+    z-index: -1;
+
+    filter: blur(12px);
+    opacity: 0.6;
+
+    animation: glowMove 6s linear infinite;
+}
+
+/* animación suave */
+@keyframes glowMove {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* CUANDO SE ABRE */
+.modal-info.active .contenido {
+    opacity: 1;
+}
+
+/* 🔥 cuando está cerrando */
+.modal-info.cerrando .contenido {
+    transform: translateY(40px) scale(0.95);
+    opacity: 0;
+}
+
+/* =========================
+   🍎 BOTÓN FLOTANTE PRO
+========================= */
+.cerrar-info {
+    z-index: 10;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    color: white;
+    cursor: pointer;
+
+    border-radius: 50%;
+
+    /* 🔥 glass effect */
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255,255,255,0.3);
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+
+    transition: all 0.3s ease;
+}
+
+.modal-info h2 {
+    padding-right: 40px;
+}
+
+/* ✨ hover (PC) */
+.cerrar-info:hover {
+    transform: scale(1.1);
+    background: rgba(255,255,255,0.3);
+}
+
+/* 📱 efecto al tocar */
+.cerrar-info:active {
+    transform: scale(0.9);
+}
+
+/* efecto rebote al abrir */
+.modal-info.active .contenido {
+    animation: bounceIn 0.5s ease;
+}
+
+@keyframes bounceIn {
+    0% {
+        transform: translateY(80px) scale(0.85);
+        opacity: 0;
+    }
+    50% {
+        transform: translateY(-8px) scale(1.03);
+    }
+    75% {
+        transform: translateY(4px) scale(0.98);
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+/* =========================
+   ✨ TEXTO PROGRESIVO
+========================= */
+
+/* estado inicial */
+.modal-info h2,
+.modal-info p {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+/* cuando abre */
+.modal-info.active h2 {
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.4s ease;
+    transition-delay: 0.2s;
+}
+
+.modal-info.active p {
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.4s ease;
+    transition-delay: 0.4s;
+}
+
+
+/* =========================
+   🌿 FOOTER PRO
+========================= */
+.footer-pro {
+    position: relative;
+    background: radial-gradient(circle at top, #2a2a2a, #1a1a1a 60%, #111);
+    color: #e2e8f0;
+    padding: 60px 40px 20px;
+    overflow: hidden;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* EFECTO LUCES */
+.footer-pro::before,
+.footer-pro::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(34,197,94,0.25), transparent 70%);
+    filter: blur(90px);
+    z-index: 0;
+}
+
+.footer-pro::before { top: -50px; left: -50px; }
+.footer-pro::after { bottom: -50px; right: -50px; }
+
+/* CONTENEDOR */
+.footer-container {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    max-width: 1200px;
+    margin: auto;
+    gap: 40px;
+}
+
+/* MARCA */
+.footer-brand {
+    max-width: 400px;
+}
+
+.footer-brand h2 {
+    color: #facc15;
+}
+
+.footer-brand p {
+    color: #94a3b8;
+}
+
+/* CONTACTO */
+.footer-contacto h3 {
+    margin-bottom: 10px;
+}
+
+/* 🔥 PC: EN COLUMNA (como querías) */
+.contacto-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* LINKS */
+.contacto-links a {
+    text-decoration: none;
+    color: #cbd5f5;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+/* HOVER */
+.contacto-links a:hover {
+    color: #4ade80;
+    transform: translateX(5px);
+}
+
+/* FOOTER BOTTOM */
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin-top: 40px;
+    padding-top: 15px;
+    text-align: center;
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+/* =========================
+   📱 CELULAR (AQUÍ EL CAMBIO REAL)
+========================= */
+@media (max-width: 600px) {
+
+    .footer-pro {
+        padding: 25px 15px 10px;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 15px;
+    }
+
+    /* 🔥 SOLO EN CELULAR → HORIZONTAL */
+    .contacto-links {
+        flex-direction: row;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .contacto-links a {
+        font-size: 13px;
+    }
+
+    .footer-brand h2 {
+        font-size: 20px;
+    }
+
+    .footer-brand p {
+        font-size: 13px;
+    }
+
+    .footer-bottom {
+        font-size: 12px;
+        margin-top: 15px;
+    }
+}
+
+/* =========================
+   🖼️ GALERÍA PRO INSTAGRAM
+========================= */
+
+.grid-galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+/* ITEM */
+.item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+/* IMAGEN */
+.item img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+/* HOVER ZOOM */
+.item:hover img {
+    transform: scale(1.1);
+}
+
+/* OVERLAY */
+.overlay-galeria {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.8),
+        rgba(0,0,0,0.2)
+    );
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+
+    padding: 15px;
+
+    opacity: 0;
+    transition: 0.3s;
+}
+
+/* MOSTRAR OVERLAY */
+.item:hover .overlay-galeria {
+    opacity: 1;
+}
+
+/* TEXTO */
+.overlay-galeria h3 {
+    color: white;
+    font-size: 16px;
+}
+
+/* VIDEO ICONO */
+.item.video .play {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+
+    background: rgba(0,0,0,0.6);
+    color: white;
+
+    padding: 5px 8px;
+    border-radius: 50%;
+    font-size: 14px;
+}
+
+/* =========================
+   📱 RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+
+    .grid-galeria {
+        gap: 10px;
+    }
+
+    .item img {
+        height: 160px; /* 🔥 más compacto */
+    }
+
+    .overlay-galeria h3 {
+        font-size: 14px;
+    }
+
+}

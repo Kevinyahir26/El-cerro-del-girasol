@@ -1,0 +1,441 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+    <!-- CONFIGURACIÓN BÁSICA -->
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <!-- TÍTULO DE LA PÁGINA -->
+    <title>Cerro del Girasol</title>
+
+    <!-- ENLACE A CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+
+<!-- 🌿 EFECTO DE HOJAS/PÉTALOS (decoración animada) -->
+<div class="hojas"></div>
+
+<!-- 🌑 OVERLAY (fondo oscuro cuando se abre menú) -->
+<div class="overlay" id="overlay"></div>
+
+<!-- 🔝 HEADER / MENÚ PRINCIPAL -->
+<header class="header">
+    
+    <!-- LOGO / NOMBRE -->
+    <h2>Cerro del Girasol</h2>
+
+    <!-- BOTÓN MENÚ CELULAR -->
+    <div class="menu-toggle" id="menuToggle">☰</div>
+
+    <!-- NAVEGACIÓN -->
+    <nav id="menu">
+      <a href="index.html">Inicio</a>
+      <a href="tienda.html">Tienda</a>
+      <a href="#">Contacto</a>
+    </nav>
+    </header>
+
+<!-- 🖼️ BANNER PRINCIPAL -->
+<section class="banner">
+    <img src="img/banner.jpg" alt="Imagen principal">
+
+    <div class="banner-text">
+        <h1>Descubre el Cerro del Girasol</h1>
+        <a href="https://www.google.com/maps" target="_blank">
+        <button>📍 Ver ubicación</button>
+        </a>
+    </div>
+</section>
+
+<a href="https://wa.me/8111843963" class="whatsapp">💬</a>
+
+<!-- 📖 SECCIÓN HISTORIA -->
+<section class="historia">
+
+    <div class="texto">
+        <h2>Un Poco de Historia</h2>
+
+        <p>
+            El Cerro del Girasol es un destino turístico ubicado en Matlapa, 
+            conocido por sus campos de girasoles y experiencias fotográficas.
+        </p>
+
+        <button onclick="abrirInfo('historia')">Leer más</button>
+    </div>
+
+</section>
+
+<!-- 🖼️ GALERÍA -->
+<!-- 🖼️ GALERÍA PRO -->
+<section class="galeria">
+    <h2>Galería de Fotos y Videos</h2>
+
+    <div class="grid-galeria">
+
+        <!-- FOTO -->
+        <div class="item">
+            <img src="img/galeria1.jpg">
+            <div class="overlay-galeria">
+                <h3>Escenarios para Fotos</h3>
+            </div>
+        </div>
+
+        <!-- FOTO -->
+        <div class="item">
+            <img src="img/galeria2.jpg">
+            <div class="overlay-galeria">
+                <h3>Tours y Senderos</h3>
+            </div>
+        </div>
+
+        <!-- VIDEO -->
+        <div class="item video">
+            <img src="img/galeria3.jpg">
+            <div class="overlay-galeria">
+                <span class="play">▶</span>
+                <h3>Recorrido en Video</h3>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- 📅 TEMPORADA -->
+<section class="temporada">
+
+    <h2 class="animar">🌻 Más información</h2>
+
+    <div class="cards-info">
+
+        <div class="card-info animar">
+            <h3>🌼 Temporadas</h3>
+            <p>Diciembre - Enero</p>
+            <button onclick="abrirInfo('temporada')">Ver más</button>
+        </div>
+
+        <div class="card-info animar">
+            <h3>📍 Ubicación</h3>
+           <p>Matlapa, S.L.P.</p>
+           <button onclick="abrirInfo('ubicacion')">Ver más</button>
+        </div>
+
+        <div class="card-info animar">
+            <h3>🤝 Impacto</h3>
+            <p>Turismo local</p>
+            <button onclick="abrirInfo('impacto')">Ver más</button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- 📖 MODAL INFORMACIÓN -->
+<div id="modalInfo" class="modal-info">
+    <div class="contenido">
+        <div class="cerrar-info">✕</div>
+        <h2 id="tituloInfo"></h2>
+        <p id="textoInfo"></p>
+    </div>
+</div>
+
+<!-- 🔍 MODAL (cuando das clic a imágenes) -->
+<div id="modal" class="modal">
+    <span class="cerrar">&times;</span>
+    <img class="modal-img" id="imgModal">
+</div>
+
+
+<!-- ⚙️ JAVASCRIPT -->
+<script>
+/* =========================
+   📱 MENÚ RESPONSIVE
+========================= */
+const menu = document.getElementById("menu");
+const overlay = document.getElementById("overlay");
+const toggle = document.getElementById("menuToggle");
+
+toggle.onclick = () => {
+    menu.classList.toggle("active");
+    overlay.classList.toggle("active");
+};
+
+overlay.onclick = () => {
+    menu.classList.remove("active");
+    overlay.classList.remove("active");
+};
+
+/* =========================
+   🖼️ MODAL GALERÍA
+========================= */
+const modal = document.getElementById("modal");
+const modalImg = document.getElementById("imgModal");
+const cerrar = document.querySelector(".cerrar");
+
+document.querySelectorAll(".item").forEach(item => {
+    const img = item.querySelector("img");
+
+    item.addEventListener("click", () => {
+        modal.classList.add("active");
+        modalImg.src = img.src;
+        resetZoom();
+    });
+});
+cerrar.onclick = cerrarModal;
+
+modal.onclick = (e) => {
+    if (e.target !== modalImg) cerrarModal();
+};
+
+function cerrarModal() {
+    modal.classList.remove("active");
+    resetZoom();
+}
+
+/* =========================
+   🔍 ZOOM IMÁGENES (tipo Instagram)
+========================= */
+let scale = 1, startDist = 0, lastTap = 0;
+
+function resetZoom() {
+    scale = 1;
+    modalImg.style.transform = "scale(1)";
+}
+
+/* DOBLE TAP */
+modalImg.addEventListener("touchend", e => {
+    let now = Date.now();
+    if (now - lastTap < 300) {
+        scale = scale === 1 ? 2 : 1;
+        modalImg.style.transform = `scale(${scale})`;
+    }
+    lastTap = now;
+});
+
+/* PINCH ZOOM */
+modalImg.addEventListener("touchmove", e => {
+    if (e.touches.length === 2) {
+        e.preventDefault();
+
+        let dx = e.touches[0].clientX - e.touches[1].clientX;
+        let dy = e.touches[0].clientY - e.touches[1].clientY;
+        let dist = Math.sqrt(dx*dx + dy*dy);
+
+        if (!startDist) startDist = dist;
+
+        scale = dist / startDist;
+        modalImg.style.transform = `scale(${scale})`;
+    }
+}, { passive: false });
+
+modalImg.addEventListener("touchend", () => startDist = 0);
+
+/* =========================
+   🌿 EFECTO HOJAS
+========================= */
+const container = document.querySelector(".hojas");
+const esCelular = window.innerWidth <= 600;
+const cantidad = esCelular ? 10 : 30;
+
+const fragment = document.createDocumentFragment();
+
+for (let i = 0; i < cantidad; i++) {
+    let el = document.createElement("span");
+
+    el.className = Math.random() > 0.5 ? "hoja" : "petalo";
+
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.width = (8 + Math.random() * 6) + "px";
+    el.style.height = (20 + Math.random() * 15) + "px";
+
+    el.style.animationDuration = (esCelular ? 10 : 6) + Math.random()*10 + "s";
+    el.style.animationDelay = Math.random() * 5 + "s";
+
+    fragment.appendChild(el);
+}
+
+container.appendChild(fragment);
+
+/* =========================
+   ❌ CERRAR MENÚ AL HACER CLICK FUERA
+========================= */
+document.addEventListener("click", e => {
+    if (menu.classList.contains("active") &&
+        !menu.contains(e.target) &&
+        !toggle.contains(e.target)) {
+
+        menu.classList.remove("active");
+        overlay.classList.remove("active");
+    }
+});
+
+ /* =========================
+   ❌ Para animacion de cuadros de TEMPORADA
+========================= */
+
+const elementos = document.querySelectorAll(".animar");
+
+const mostrar = () => {
+    elementos.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+
+        if (top < window.innerHeight - 150) {
+            el.classList.add("visible");
+        } else {
+            el.classList.remove("visible");
+        }
+    });
+};
+
+window.addEventListener("scroll", mostrar);
+mostrar();
+
+
+/* =========================
+   📖 MODAL INFO PRO (APP)
+========================= */
+
+const modalInfo = document.getElementById("modalInfo");
+const tituloInfo = document.getElementById("tituloInfo");
+const textoInfo = document.getElementById("textoInfo");
+const cerrarInfo = document.querySelector(".cerrar-info");
+
+function abrirInfo(tipo) {
+
+    // 🔒 BLOQUEAR SCROLL (modo app)
+    document.body.style.overflow = "hidden";
+
+    let contenido = {
+        historia: {
+            titulo: "Un Poco de Historia",
+            texto: `El Cerro del Girasol es un encantador destino turístico ubicado en San Juan Tlajumpal, en el municipio de Matlapa, al sureste de San Luis Potosí.
+
+Este sitio ha ganado popularidad por sus extensos campos de girasoles y su enfoque en el agroturismo y la fotografía.
+
+Aunque no es una comunidad muy transitada, esta atracción surgió como una idea para generar ingresos y terminó convirtiéndose en un espacio cultural.
+
+Durante la temporada de floración ofrece un espectáculo impresionante, además de contar con estructuras, arcos decorativos y zonas fotográficas.`
+        },
+
+        ubicacion: {
+            titulo: "¿Dónde se encuentra?",
+            texto: `Se localiza en Av. Hidalgo, San Juan Tlajumpal, Matlapa, San Luis Potosí.
+
+Es una comunidad tranquila que colinda con Axtla de Terrazas, ideal para quienes buscan conectar con la naturaleza y alejarse del ruido.`
+        },
+
+        temporada: {
+            titulo: "Temporada de Visita",
+            texto: `El campo abre principalmente en diciembre–enero y junio.
+
+También en fechas especiales como Semana Santa.
+
+Horario: 8:00 a 18:00 hrs.
+Entrada: $25 a $40 pesos por persona.`
+        },
+
+        impacto: {
+            titulo: "Impacto Comunitario",
+            texto: `El desarrollo del Cerro del Girasol ha sido impulsado por mujeres emprendedoras de la comunidad.
+
+Su trabajo ha fortalecido la economía local y promovido el turismo sostenible en la región.`
+        }
+    };
+
+    tituloInfo.innerText = contenido[tipo].titulo;
+    textoInfo.innerText = contenido[tipo].texto;
+
+    modalInfo.classList.add("active");
+}
+
+// ❌ cerrar con X
+cerrarInfo.onclick = () => {
+    cerrarModalInfo();
+};
+
+function cerrarModalInfo() {
+    modalInfo.classList.add("cerrando");
+
+    setTimeout(() => {
+        modalInfo.classList.remove("active", "cerrando");
+        document.body.style.overflow = "auto";
+    }, 400); // igual al CSS
+}
+
+// ❌ cerrar dando click fuera
+modalInfo.onclick = (e) => {
+    if (e.target === modalInfo) {
+        cerrarModalInfo();
+    }
+};
+
+/* =========================
+   🎯 EFECTO DEPTH (3D)
+========================= */
+
+const contenidoModal = document.querySelector(".modal-info .contenido");
+
+document.addEventListener("mousemove", (e) => {
+
+    if (!modalInfo.classList.contains("active")) return;
+
+    let x = (window.innerWidth / 2 - e.clientX) / 30;
+    let y = (window.innerHeight / 2 - e.clientY) / 30;
+
+    contenidoModal.style.transform = `
+        translateY(0)
+        scale(1)
+        rotateX(${y}deg)
+        rotateY(${x}deg)
+    `;
+});
+
+/* reset cuando sales */
+document.addEventListener("mouseleave", () => {
+    contenidoModal.style.transform = "translateY(0) scale(1)";
+});
+
+
+</script>
+
+
+<!-- 🌿 FOOTER PRO -->
+<footer class="footer-pro">
+
+    <div class="footer-container">
+
+        <!-- 🌻 MARCA -->
+        <div class="footer-brand">
+            <h2>Cerro del Girasol</h2>
+            <p>Un destino natural único para disfrutar, explorar y capturar momentos inolvidables.</p>
+        </div>
+
+        <!-- 📲 CONTACTO -->
+        <div class="footer-contacto">
+            <h3>Contacto</h3>
+
+            <div class="contacto-links">
+                <a href="https://wa.me/8111843963" target="_blank">
+                    💬 WhatsApp
+                </a>
+                <a href="https://www.google.com/maps" target="_blank">
+                    📍 Cómo llegar
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Cerro del Girasol • Todos los derechos reservados</p>
+    </div>
+
+</footer>
+
+</body>
+</html>

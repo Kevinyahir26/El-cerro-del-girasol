@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Producto - Cerro del Girasol</title>
+    <link rel="stylesheet" href="css/producto.css">
+</head>
+<body>
+
+<!-- 🔝 NAVBAR -->
+<header class="navbar">
+    <h2>Cerro del Girasol</h2>
+
+    <input type="text" placeholder="Buscar productos..." class="search">
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="tienda.html">Tienda</a>
+        <a href="#">Contacto</a>
+        🛒
+    </nav>
+</header>
+
+<!-- 🔗 RUTA DINÁMICA -->
+<div class="ruta" id="ruta"></div>
+
+<!-- 🛍️ CONTENIDO -->
+<section class="producto-container">
+
+    <!-- 📸 IMÁGENES -->
+    <div class="galeria">
+        <img src="img/playera.jpg" class="principal">
+
+        <div class="miniaturas">
+            <img src="img/playera.jpg">
+            <img src="img/playera2.jpg">
+            <img src="img/playera3.jpg">
+        </div>
+    </div>
+
+    <!-- 📄 INFO -->
+    <div class="info">
+        <h1>Cargando...</h1>
+
+        <div class="rating">
+            ⭐⭐⭐⭐⭐ <span>4.8 (15)</span>
+        </div>
+
+        <h2 class="precio">$0</h2>
+
+        <p class="descripcion">
+            Cargando descripción...
+        </p>
+
+        <!-- TALLAS -->
+        <div class="tallas">
+            <p>Talla:</p>
+            <button>S</button>
+            <button>M</button>
+            <button>L</button>
+            <button>XL</button>
+        </div>
+
+        <!-- CANTIDAD -->
+        <div class="cantidad">
+            <button>-</button>
+            <span>1</span>
+            <button>+</button>
+        </div>
+
+        <button class="btn-carrito" onclick="agregarDesdeDetalle()">Agregar al carrito</button>
+
+        <p class="wishlist">♡ Añadir a favoritos</p>
+    </div>
+
+    <!-- 📦 RELACIONADOS -->
+    <aside class="relacionados">
+        <h3>Productos relacionados</h3>
+
+        <div class="rel-card">
+            <img src="img/girasoles.jpg">
+            <p>Maceta de Girasoles</p>
+            <span>$150</span>
+        </div>
+
+        <div class="rel-card">
+            <img src="img/miel.jpg">
+            <p>Tarro de Miel</p>
+            <span>$120</span>
+        </div>
+
+        <div class="rel-card">
+            <img src="img/gorra.jpg">
+            <p>Gorra del Cerro</p>
+            <span>$180</span>
+        </div>
+
+    </aside>
+
+</section>
+
+<!-- 🧾 DETALLES -->
+<section class="detalles">
+
+    <div class="tabs">
+        <button class="activo">Descripción</button>
+        <button>Opiniones</button>
+        <button>Envío</button>
+    </div>
+
+    <div class="contenido">
+        <h3>Detalles del producto</h3>
+        <ul>
+            <li>✔ 100% algodón</li>
+            <li>✔ Disponible en varias tallas</li>
+            <li>✔ Diseño exclusivo</li>
+            <li>✔ Perfecta como recuerdo</li>
+        </ul>
+    </div>
+
+</section>
+
+<script type="module" src="js/producto.js"></script>
+
+<!-- 🛒 BOTÓN FLOTANTE -->
+<a href="carrito.html" class="carrito-float">
+    🛒
+    <span id="contadorCarrito">0</span>
+</a>
+
+</body>
+</html>

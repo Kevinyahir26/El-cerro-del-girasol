@@ -1,0 +1,62 @@
+body {
+    font-family: Arial;
+    background: #f5f5f5;
+    margin: 0;
+}
+
+.navbar {
+    background: linear-gradient(to right, #e86f00, #f5a623);
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.navbar a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+.carrito-container {
+    padding: 30px;
+}
+
+.item {
+    background: white;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.item img {
+    width: 60px;
+    border-radius: 10px;
+}
+
+.info {
+    flex: 1;
+    margin-left: 15px;
+}
+
+.cantidad button {
+    padding: 5px 10px;
+}
+
+.acciones {
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.8;
+}

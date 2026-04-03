@@ -1,0 +1,202 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+    background: linear-gradient(to right, #e86f00, #f5a623);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+}
+
+.navbar nav a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+.search {
+    padding: 8px;
+    border-radius: 20px;
+    border: none;
+}
+
+/* RUTA */
+.ruta {
+    padding: 15px 30px;
+    color: #777;
+}
+
+/* CONTENEDOR */
+.producto-container {
+    display: flex;
+    padding: 30px;
+    gap: 30px;
+}
+
+/* GALERÍA */
+.galeria {
+    width: 35%;
+}
+
+.principal {
+    width: 100%;
+    border-radius: 15px;
+}
+
+.miniaturas {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.miniaturas img {
+    width: 70px;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+/* INFO */
+.info {
+    width: 40%;
+}
+
+.rating {
+    margin: 10px 0;
+}
+
+.precio {
+    color: #e65100;
+    margin: 10px 0;
+}
+
+.descripcion {
+    margin: 10px 0;
+}
+
+/* TALLAS */
+.tallas button {
+    margin: 5px;
+    padding: 8px 15px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+
+/* CANTIDAD */
+.cantidad {
+    margin: 15px 0;
+}
+
+.cantidad button {
+    padding: 5px 10px;
+}
+
+/* BOTÓN */
+.btn-carrito {
+    background: #ff6f00;
+    color: white;
+    padding: 12px;
+    border: none;
+    width: 100%;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.wishlist {
+    margin-top: 10px;
+    color: #888;
+}
+
+/* RELACIONADOS */
+.relacionados {
+    width: 25%;
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.rel-card {
+    margin-bottom: 15px;
+}
+
+.rel-card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* DETALLES */
+.detalles {
+    padding: 30px;
+}
+
+.tabs button {
+    padding: 10px 20px;
+    margin-right: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.tabs .activo {
+    background: #ffcc80;
+}
+
+.contenido {
+    margin-top: 20px;
+}
+
+/* 🛒 BOTÓN FLOTANTE */
+.carrito-float {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: linear-gradient(45deg, #ff6f00, #ff9800);
+    color: white;
+    font-size: 22px;
+    padding: 15px 18px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    z-index: 999;
+    transition: all 0.3s ease;
+    animation: flotar 2s infinite ease-in-out;
+}
+
+/* ✨ HOVER */
+.carrito-float:hover {
+    transform: scale(1.1);
+}
+
+/* 🔢 CONTADOR */
+.carrito-float span {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: red;
+    font-size: 12px;
+    padding: 3px 6px;
+    border-radius: 50%;
+}
+
+/* 🔥 ANIMACIÓN */
+@keyframes flotar {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0); }
+}
+/* 💥 SACUDIDA */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+.shake {
+    animation: shake 0.4s;
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Carrito - Cerro del Girasol</title>
+    <link rel="stylesheet" href="css/carrito.css">
+</head>
+<body>
+
+<header class="navbar">
+    <h2>Cerro del Girasol</h2>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="tienda.html">Tienda</a>
+        <a href="#">Contacto</a>
+    </nav>
+</header>
+
+<section class="carrito-container">
+
+    <h1>Tu carrito 🛒</h1>
+
+    <div id="listaCarrito"></div>
+
+    <h2 id="total">Total: $0</h2>
+
+    <div class="acciones">
+        <button onclick="vaciarCarrito()">Vaciar carrito</button>
+        <button onclick="comprar()">Finalizar compra</button>
+    </div>
+
+</section>
+
+<script type="module" src="js/carrito.js"></script>
+
+</body>
+</html>

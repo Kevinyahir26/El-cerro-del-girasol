@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- 🔥 IMPORTANTE PARA RESPONSIVE -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>Tienda - Cerro del Girasol</title>
+    <link rel="stylesheet" href="css/tienda.css">
+</head>
+<body>
+
+<!-- 🔥 OVERLAY (para menú) -->
+<div class="overlay" id="overlay"></div>
+
+<header class="navbar">
+    <h2>Cerro del Girasol</h2>
+
+    <!-- 🔥 CONTENEDOR DERECHO (CLAVE) -->
+    <div class="navbar-right">
+
+   <div class="search-box">
+    <input type="text" id="buscador" class="search" placeholder="Buscar productos...">
+    <span class="search-icon">🔍</span>
+   </div>    
+
+        <!-- 🔥 BOTÓN MENÚ CELULAR -->
+        <div class="menu-toggle" id="menuToggle">☰</div>
+
+        <!-- 🔥 MENÚ -->
+    <nav id="menu">
+      <a href="index.html">Inicio</a>
+      <a href="tienda.html">Tienda</a>
+      <a href="#">Contacto</a>
+    </nav>
+
+    </div>
+</header>
+
+<!-- 🖼️ BANNER -->
+<section class="banner-tienda">
+    <div class="overlay"></div>
+
+    <div class="contenido-banner">
+        <h1>Tienda</h1>
+        <p>Compra productos exclusivos del Cerro del Girasol</p>
+        <a href="#" class="btn-ofertas">Ver ofertas</a>
+    </div>
+</section>
+
+<section class="contenedor">
+
+    <!-- 📂 CATEGORÍAS (PC) -->
+    <aside class="categorias">
+        <h3>Categorías</h3>
+        <ul>
+            <li class="activo" data-cat="todos">Todos</li>
+            <li data-cat="recuerdos">recuerdos</li>
+            <li data-cat="plantas">plantas</li>
+            <li data-cat="artesanias">artesanias</li>
+            <li data-cat="miel">miel</li>
+            <li data-cat="sombreros">sombreros</li>
+            <li data-cat="ropa">ropa</li>
+        </ul>
+    </aside>
+
+    <div class="productos">
+
+        <!-- 🔥 FILTROS -->
+        <div class="filtros">
+
+            <!-- 🔽 CATEGORÍAS SOLO CELULAR -->
+            <select id="categoriasSelect">
+                <option value="todos">Todas las categorías</option>
+                <option value="recuerdos">recuerdos</option>
+                <option value="plantas">plantas</option>
+                <option value="artesanias">artesanias</option>
+                <option value="miel">miel</option>
+                <option value="sombreros">sombreros</option>
+                <option value="ropa">ropa</option>
+            </select>
+
+            <select id="ordenar">
+                <option value="">Ordenar por</option>
+                <option value="menor">Precio: menor a mayor</option>
+                <option value="mayor">Precio: mayor a menor</option>
+            </select>
+
+             <button id="btnFiltrar">Mostrar todos</button>
+
+        </div>
+
+        <div class="grid" id="productos"></div>
+
+    </div>
+
+</section>
+
+<script type="module" src="js/app.js"></script>
+
+<!-- 🔥 SCRIPT MENÚ RESPONSIVE -->
+<script>
+const menu = document.getElementById("menu");
+const overlay = document.getElementById("overlay");
+const toggle = document.getElementById("menuToggle");
+
+toggle.onclick = () => {
+    menu.classList.toggle("active");
+    overlay.classList.toggle("active");
+};
+
+overlay.onclick = () => {
+    menu.classList.remove("active");
+    overlay.classList.remove("active");
+};
+
+/* CERRAR AL HACER CLICK FUERA */
+document.addEventListener("click", e => {
+    if (menu.classList.contains("active") &&
+        !menu.contains(e.target) &&
+        !toggle.contains(e.target)) {
+
+        menu.classList.remove("active");
+        overlay.classList.remove("active");
+    }
+});
+
+</script>
+
+<!-- 🛒 BOTÓN FLOTANTE -->
+<a href="carrito.html" class="carrito-float">
+    🛒
+    <span id="contadorCarrito">0</span>
+</a>
+
+
+</body>
+</html>
